@@ -1,0 +1,270 @@
+# 🚀 RankPredictor.in — Complete Free Deployment Guide
+# Zero cost to launch. Total: ₹800/year (domain only)
+
+═══════════════════════════════════════════════════════
+STEP 1: GITHUB SETUP (5 minutes)
+═══════════════════════════════════════════════════════
+
+1. Go to github.com → Sign up free
+2. Create TWO repositories:
+   - rankpredictor-frontend   ← React app
+   - rankpredictor-backend    ← FastAPI app
+
+3. Upload your code:
+   cd rankpredictor/
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/YOUR_USERNAME/rankpredictor-frontend.git
+   git push -u origin main
+
+   cd rankpredictor-backend/
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/YOUR_USERNAME/rankpredictor-backend.git
+   git push -u origin main
+
+
+═══════════════════════════════════════════════════════
+STEP 2: SUPABASE DATABASE (10 minutes) — FREE FOREVER
+═══════════════════════════════════════════════════════
+
+1. Go to supabase.com → Sign up with GitHub
+2. Click "New Project"
+   - Name: rankpredictor
+   - Password: (save this — you need it!)
+   - Region: South Asia (ap-south-1) ← closest to India
+3. Wait ~2 minutes for setup
+4. Go to Settings → Database
+5. Copy "Connection string" (URI format)
+   Looks like: postgresql://postgres:PASSWORD@db.XXXXX.supabase.co:5432/postgres
+6. Save this as your DATABASE_URL
+
+Free tier includes:
+  ✅ 500MB storage (enough for all 5 years cutoff data)
+  ✅ 50,000 database rows free
+  ✅ Automatic backups
+  ✅ Built-in dashboard to view/edit data
+
+
+═══════════════════════════════════════════════════════
+STEP 3: DEPLOY BACKEND ON RENDER (15 minutes) — FREE
+═══════════════════════════════════════════════════════
+
+1. Go to render.com → Sign up with GitHub
+2. Click "New +" → "Web Service"
+3. Connect your rankpredictor-backend repository
+4. Configure:
+   - Name: rankpredictor-api
+   - Environment: Python 3
+   - Build Command: pip install -r requirements.txt
+   - Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+   - Instance Type: Free
+
+5. Add Environment Variables (click "Environment"):
+   DATABASE_URL = (paste your Supabase connection string)
+   ANTHROPIC_API_KEY = (your Claude API key from console.anthropic.com)
+   ADMIN_SECRET_KEY = (make up a secret password)
+
+6. Click "Create Web Service"
+7. Wait ~3 minutes — Render builds and deploys
+8. Your API will be at: https://rankpredictor-api.onrender.com
+
+⚠️  FREE TIER NOTE: Render free tier sleeps after 15min inactivity
+    First request after sleep takes ~30 seconds to wake up
+    Solution: Use UptimeRobot (free) to ping every 14 min
+    Or upgrade to $7/month plan when you have users
+
+
+═══════════════════════════════════════════════════════
+STEP 4: DEPLOY FRONTEND ON VERCEL (10 minutes) — FREE FOREVER
+═══════════════════════════════════════════════════════
+
+1. Go to vercel.com → Sign up with GitHub
+2. Click "Add New Project"
+3. Import your rankpredictor-frontend repository
+4. Configure:
+   - Framework Preset: Vite
+   - Build Command: npm run build
+   - Output Directory: dist
+
+5. Add Environment Variables:
+   VITE_API_URL = https://rankpredictor-api.onrender.com
+
+6. Click "Deploy"
+7. Your site will be at: https://rankpredictor-frontend.vercel.app
+
+Vercel free tier includes:
+  ✅ Unlimited deployments
+  ✅ Global CDN (fast in India)
+  ✅ Automatic HTTPS
+  ✅ Auto-redeploy when you push to GitHub
+  ✅ Custom domain connection
+
+
+═══════════════════════════════════════════════════════
+STEP 5: BUY DOMAIN & CONNECT (20 minutes) — ₹800/year
+═══════════════════════════════════════════════════════
+
+Buy domain:
+1. Go to godaddy.com or namecheap.com
+2. Search: rankpredictor.in
+3. Buy for ₹799-999/year
+4. Also buy: www.rankpredictor.in
+
+Connect to Vercel:
+1. In Vercel → your project → Settings → Domains
+2. Add: rankpredictor.in
+3. Add: www.rankpredictor.in
+4. Vercel shows you DNS records to add
+5. Go to GoDaddy → DNS Management
+6. Add the records Vercel shows you
+7. Wait 10-30 minutes for DNS to propagate
+8. ✅ Your site is now live at rankpredictor.in!
+
+
+═══════════════════════════════════════════════════════
+STEP 6: GOOGLE ANALYTICS (5 minutes) — FREE FOREVER
+═══════════════════════════════════════════════════════
+
+1. Go to analytics.google.com
+2. Sign in with Google account
+3. Create Account → Property → Web stream
+4. Enter: rankpredictor.in
+5. Copy the Measurement ID (looks like G-XXXXXXXXXX)
+6. Add to your index.html:
+
+   <!-- Google Analytics -->
+   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+   <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'G-XXXXXXXXXX');
+   </script>
+
+7. Push to GitHub → Vercel auto-redeploys
+8. Open analytics.google.com → See real-time visitors!
+
+What you can see FREE:
+  ✅ Real-time users right now
+  ✅ Daily/weekly/monthly visitors
+  ✅ Which city/state users are from
+  ✅ Mobile vs Desktop breakdown
+  ✅ How long they stay
+  ✅ Which pages they visit
+  ✅ Traffic sources (Google, WhatsApp, Direct)
+
+
+═══════════════════════════════════════════════════════
+STEP 7: KEEP RENDER AWAKE — UPTIMEROBOT (5 min) FREE
+═══════════════════════════════════════════════════════
+
+1. Go to uptimerobot.com → Sign up free
+2. Click "Add New Monitor"
+3. Monitor Type: HTTP(s)
+4. URL: https://rankpredictor-api.onrender.com/api/health
+5. Interval: Every 14 minutes
+6. Click "Create Monitor"
+
+✅ This pings your backend every 14 minutes
+✅ Render never sleeps
+✅ First-user experience is instant
+
+
+═══════════════════════════════════════════════════════
+STEP 8: LOAD INITIAL DATA
+═══════════════════════════════════════════════════════
+
+After backend is deployed, initialize DB:
+
+1. Open: https://rankpredictor-api.onrender.com/api/docs
+   (This is your API documentation — Swagger UI)
+
+2. Run database initialization:
+   POST /api/admin/init-db
+   Header: X-Admin-Key: your_secret_key
+
+3. Run scraper for TS EAMCET 2024:
+   POST /api/scraper/run
+   Body: {"exam_id": "ts_eamcet", "years": [2024, 2023, 2022], "rounds": [1,2,3]}
+
+4. Monitor scraper progress:
+   GET /api/admin/scraper-runs
+
+This loads ~50,000 cutoff records into your database.
+
+
+═══════════════════════════════════════════════════════
+TOTAL COST SUMMARY
+═══════════════════════════════════════════════════════
+
+Service         Cost
+─────────────────────────────────────────────
+GitHub          FREE (unlimited)
+Supabase DB     FREE (500MB)
+Render Backend  FREE (with UptimeRobot trick)
+Vercel Frontend FREE (unlimited)
+Google Analytics FREE
+UptimeRobot     FREE
+Domain (.in)    ₹800/year
+Claude API      ~₹0.001/query (pay per use)
+─────────────────────────────────────────────
+TOTAL YEAR 1    ₹800 + AI usage costs
+
+At 1,000 students/day:
+  - AI chat queries: ~500/day × ₹0.001 = ₹0.50/day = ₹15/month
+  - Total: ₹800 domain + ₹180 AI = ₹980/year
+
+
+═══════════════════════════════════════════════════════
+WHEN TO UPGRADE (paid plans)
+═══════════════════════════════════════════════════════
+
+Upgrade Render → $7/month when:
+  - You have 1,000+ daily users
+  - Students complain about slow first load
+
+Upgrade Supabase → $25/month when:
+  - Database exceeds 500MB
+  - You need more than 50K rows
+
+Scale to AWS → when:
+  - Result season (May-June): 50,000+ users/day surge
+  - Use AWS Auto Scaling for peak traffic
+
+
+═══════════════════════════════════════════════════════
+MARKETING — HOW TO GET FIRST 1,000 USERS (FREE)
+═══════════════════════════════════════════════════════
+
+1. WhatsApp groups:
+   - Join TS EAMCET student groups
+   - Share: "Free AI college predictor — try it!"
+   - Students forward to 100s of friends
+
+2. Reddit:
+   - Post in r/JEENeetAspirants
+   - Post in r/NEET, r/JEE
+
+3. Quora:
+   - Answer: "Which college can I get with TS EAMCET rank 65,000?"
+   - Add link to your tool at the end
+
+4. YouTube:
+   - Make 1 video: "How to use RankPredictor.in"
+   - Students search "college predictor EAMCET" — you show up
+
+5. Telegram:
+   - Join EAMCET counseling groups
+   - Share tool during results season (May-June)
+
+Peak traffic seasons:
+   JEE Main results: January & April
+   TS EAMCET results: June
+   NEET results: June
+   AP EAMCET results: June
+   Counseling: July–August
+
+One viral WhatsApp forward in June = 10,000 users in 2 days.
